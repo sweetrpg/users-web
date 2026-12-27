@@ -43,6 +43,7 @@ struct LeafTemplateTests {
         #expect(body.contains("class=\"nav-brand\""))
         #expect(body.contains("nav-logo nav-logo-light"))
         #expect(body.contains("class=\"avatar-menu\""))
+        #expect(body.contains("class=\"avatar-menu-trigger\" aria-label=\"Account menu\""))
         #expect(body.contains("class=\"app-switcher\""))
         #expect(body.contains("class=\"btn btn-primary\""))
         #expect(!body.contains("class=\"btn-primary\""))
