@@ -1,4 +1,15 @@
 
+## 0.10.1 - 2026-12-27
+
+### Documentation
+- Add the feature work checkpoint pointer
+
+
+### Fixed
+- Name the avatar menu trigger
+
+
+
 ## 0.10.0 - 2026-11-04
 
 ### Added
