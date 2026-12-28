@@ -30,7 +30,10 @@ private func renderProfile(_ profile: Profile, rootURL: String, basePath: String
     app.views.use(.leaf)
     app.get("test-profile") { req async throws -> View in
       try await req.view.render(
-        "profile", ProfileView(req: req, user: sampleUser, profile: profile))
+        "profile",
+        ProfileView(
+          req: req, user: sampleUser, profile: profile,
+          access: AccessView(roles: nil, entitlements: nil)))
     }
     try await app.testing().test(.GET, "test-profile") { res in
       #expect(res.status == .ok)

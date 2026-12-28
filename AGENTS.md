@@ -28,6 +28,10 @@ Conventions this repo follows, shared with `catalog-web` and `admin-web`:
   `AuthRequiredMiddleware` redirects anonymous visitors to `/auth/login?return_to=...`.
 - **Backend**: `Sources/App/Clients/UsersAPIClient.swift` calls `users-api` (`USERS_API_URL`)
   with the user's own access token as a bearer credential.
+  The profile's Access section also reads `auth-api` `GET /authz/me` (`AUTH_API_URL`) and
+  `entitlements-api` `GET /me/entitlements` (`ENTITLEMENTS_API_URL`) through
+  `Sources/App/Clients/AccessClients.swift`, with the same bearer and a 2s timeout; each list fails
+  open on its own and shows no admin-only data (PADR-0034, PADR-0037).
 - **Localization**: no hardcoded user-facing text in templates. Strings live in
   `Resources/Localizations/<code>.json` and are read as `meta.l10n.<key>`; English is the
   fallback.
