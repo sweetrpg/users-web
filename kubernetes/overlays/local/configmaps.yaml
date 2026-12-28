@@ -20,6 +20,8 @@ data:
   LOG_LEVEL: info
   # Server-to-server backend URL, called directly Service-to-Service - no ingress in the path.
   USERS_API_URL: http://api-v1.sweetrpg-users.svc.cluster.local:8000
+  AUTH_API_URL: http://api-v1.sweetrpg-auth.svc.cluster.local:8000
+  ENTITLEMENTS_API_URL: http://api-v1.sweetrpg-entitlements.svc.cluster.local:8000
   # Same Redis instance as the dev overlay - a shared session store, not environment-specific
   # infra. Password comes from secrets.yaml's ExternalSecret.
   SHARED_SESSION_REDIS_HOST: cache.sweetrpg-auth.svc.cluster.local

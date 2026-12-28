@@ -7,12 +7,14 @@ struct ProfileView: Encodable {
   let meta: PageMeta
   let profile: Profile
   let terms: TermsView
+  let access: AccessView
 
-  init(req: Request, user: LeafUser, profile: Profile) {
+  init(req: Request, user: LeafUser, profile: Profile, access: AccessView) {
     self.user = user
     self.meta = PageMeta(req)
     self.profile = profile
     self.terms = TermsView(rootURL: req.rootURL, accepted: profile.termsAccepted)
+    self.access = access
   }
 }
 
