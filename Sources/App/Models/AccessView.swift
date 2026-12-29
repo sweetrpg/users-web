@@ -32,6 +32,7 @@ struct AccessView: Encodable {
     let label = entitlement.description.flatMap { $0.isEmpty ? nil : $0 } ?? entitlement.key
     switch entitlement.value {
     case .flag(let on): return Row(label: label, isFlag: true, isOn: on, value: "")
+    case .text(let text): return Row(label: label, isFlag: false, isOn: false, value: text)
     case .limit(let number):
       return Row(label: label, isFlag: false, isOn: false, value: String(number))
     }
