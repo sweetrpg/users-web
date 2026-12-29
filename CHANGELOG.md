@@ -1,4 +1,17 @@
 
+## 0.11.1 - 2026-12-29
+
+### Documentation
+- Drop the private link from the PR template
+- Link the org contribution policy
+
+
+### Fixed
+- Lock the translation table
+- Show unexpected entitlement value types as text
+
+
+
 ## 0.11.0 - 2026-12-28
 
 ### Added
