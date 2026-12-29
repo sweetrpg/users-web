@@ -25,6 +25,9 @@ data:
   LOG_LEVEL: info
   # Server-to-server backend URL, called directly Service-to-Service - no ingress in the path.
   USERS_API_URL: http://api-v1.sweetrpg-users.svc.cluster.local:8000
+  # Read with the signed-in user's own bearer for the profile Access section (PADR-0037).
+  AUTH_API_URL: http://api-v1.sweetrpg-auth.svc.cluster.local:8000
+  ENTITLEMENTS_API_URL: http://api-v1.sweetrpg-entitlements.svc.cluster.local:8000
   # auth-web's own dedicated Redis instance - the shared session store this app reads (never
   # writes). Password comes from secrets.yaml's ExternalSecret (SHARED_SESSION_REDIS_PASS).
   # Must match auth-web's own REDIS_DB - a mismatch here fails open the same way an unreachable

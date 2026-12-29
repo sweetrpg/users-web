@@ -72,6 +72,43 @@
         </div>
       </div>
 
+      <section class="profile-access" data-testid="profile-access" aria-labelledby="access-title">
+        <h2 id="access-title">#(meta.l10n.access_title)</h2>
+        #if(access.denied):
+          <p class="profile-access-denied" role="status">#(meta.l10n.access_denied)</p>
+        #endif
+        <h3>#(meta.l10n.access_roles)</h3>
+        #if(access.rolesFailed):
+          <p class="profile-field-readonly" role="status">#(meta.l10n.access_roles_failed)</p>
+        #elseif(access.hasRoles):
+          <ul class="profile-access-list" data-testid="access-roles">
+            #for(role in access.roles):
+              <li>#(role)</li>
+            #endfor
+          </ul>
+        #else:
+          <p class="profile-field-readonly">#(meta.l10n.access_roles_none)</p>
+        #endif
+        <h3>#(meta.l10n.access_entitlements)</h3>
+        #if(access.entitlementsFailed):
+          <p class="profile-field-readonly" role="status">#(meta.l10n.access_entitlements_failed)</p>
+        #elseif(access.hasEntitlements):
+          <ul class="profile-access-list" data-testid="access-entitlements">
+            #for(row in access.entitlements):
+              <li><span>#(row.label)</span>
+                #if(row.isFlag):
+                  <strong>#if(row.isOn):#(meta.l10n.access_on)#else:#(meta.l10n.access_off)#endif</strong>
+                #else:
+                  <strong>#(row.value)</strong>
+                #endif
+              </li>
+            #endfor
+          </ul>
+        #else:
+          <p class="profile-field-readonly">#(meta.l10n.access_entitlements_none)</p>
+        #endif
+      </section>
+
       <p class="profile-settings-link">
         <a href="#(meta.basePath)/settings">#(meta.l10n.nav_account_settings)</a>
       </p>
@@ -83,6 +120,14 @@
       .profile-container { max-width: 560px; margin: 0 auto; }
       .profile-fields { display: flex; flex-direction: column; gap: var(--space-4); }
       .profile-settings-link { margin-top: var(--space-4); }
+      .profile-access { margin-top: var(--space-5, 32px); }
+      .profile-access h3 { margin: var(--space-3) 0 var(--space-1); font-size: 1rem; }
+      .profile-access-list { list-style: none; margin: 0; padding: 0; }
+      .profile-access-list li {
+        display: flex; justify-content: space-between; gap: var(--space-3);
+        padding: var(--space-1) 0; border-bottom: 1px solid var(--color-divider);
+      }
+      .profile-access-denied { font-weight: 600; }
       .profile-field label {
         display: block; font-weight: 600; margin-bottom: var(--space-1);
       }

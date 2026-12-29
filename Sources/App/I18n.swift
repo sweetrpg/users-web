@@ -1,7 +1,9 @@
+import NIOConcurrencyHelpers
 import Vapor
 
 class I18n {
-  private static nonisolated(unsafe) var tables: [String: [String: String]] = [:]
+  /// Locked because tests run `configure` in parallel, and each run stores the table again.
+  private static let tables = NIOLockedValueBox<[String: [String: String]]>([:])
 
   static func loadTables() throws {
     let decoder = JSONDecoder()
@@ -14,7 +16,7 @@ class I18n {
       if let enData = try? String(contentsOfFile: path, encoding: .utf8).data(using: .utf8) {
         let enTable = try? decoder.decode([String: String].self, from: enData)
         if let table = enTable {
-          tables["en"] = table
+          tables.withLockedValue { $0["en"] = table }
           return
         }
       }
@@ -22,7 +24,7 @@ class I18n {
   }
 
   static func table(for locale: String) -> [String: String] {
-    tables[locale] ?? tables["en"] ?? [:]
+    tables.withLockedValue { $0[locale] ?? $0["en"] ?? [:] }
   }
 }
 
