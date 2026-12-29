@@ -27,8 +27,11 @@ struct ProfileController: RouteCollection {
       )
     }
 
+    let access = await AccessView.load(
+      accessToken: user.accessToken, roles: req.rolesReader, entitlements: req.entitlementsReader,
+      logger: req.logger)
     return try await req.view.render(
-      "profile", ProfileView(req: req, user: LeafUser(user), profile: profile))
+      "profile", ProfileView(req: req, user: LeafUser(user), profile: profile, access: access))
   }
 
   /// Backs the profile page's inline-edit fields (see profile.leaf's script) - each field save
