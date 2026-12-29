@@ -2,6 +2,11 @@
 
 Thanks for considering a contribution to `users-web`.
 
+The [SweetRPG contribution policy](https://github.com/sweetrpg/.github/blob/master/CONTRIBUTING.md)
+applies to this repo. Read it first: it covers signing, commit messages, AI-assisted work, review,
+and credit. **All commits must be signed**, with a signature GitHub shows as Verified; we can't
+merge a PR without that. This file covers what is specific to `users-web`.
+
 ## Branching
 
 This repo follows the sweetrpg platform's git-flow convention:
@@ -20,14 +25,6 @@ git push -u origin feature/my-change
 # open a PR: feature/my-change -> develop
 ```
 
-## Commit messages
-
-Use [Conventional Commits](https://www.conventionalcommits.org/):
-
-```
-<type>(<scope>): <description>
-```
-
 ## Running checks locally
 
 ```bash
@@ -36,15 +33,10 @@ swift test
 swift format lint --recursive --strict Sources Tests
 ```
 
-No application source exists in this repo yet - these commands won't do anything meaningful
-until a Vapor app (`Package.swift`, `Sources/`, `Tests/`) lands. This repo's CI/release/Docker
-workflows are already wired up ahead of that, matching `catalog-web`'s/`admin-web`'s stack, so
-they're ready to run as soon as real source is added.
-
-## Pull requests
-
-CI runs automatically on PRs targeting `develop`. Once checks pass and the PR is reviewed, it
-can be merged (auto-merge is enabled once required checks pass).
+Without `SHARED_SESSION_REDIS_HOST` the app starts but treats every visitor as logged out; point it
+at a Redis that auth-web writes sessions to if you need a logged-in user. `USERS_API_URL` defaults
+to an in-cluster DNS name (see `UsersAPIConfig.swift`); override it to point at a reachable
+users-api instance.
 
 ## Releases
 

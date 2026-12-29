@@ -126,6 +126,16 @@ private func jsonReply(_ body: String) -> Response {
 
 @Suite("Access clients")
 struct AccessClientTests {
+  @Test("fractional, string and null values decode as text instead of failing the list")
+  func oddValuesDecodeAsText() throws {
+    let json = Data(
+      #"{"entitlements":[{"key":"a","type":"limit","value":2.5},{"key":"b","type":"limit","value":"many"},{"key":"c","type":"limit","value":null},{"key":"d","type":"flag","value":true}]}"#
+        .utf8)
+    let decoded = try JSONDecoder().decode(CallerEntitlementsResponse.self, from: json)
+    #expect(
+      decoded.entitlements.map(\.value) == [.text("2.5"), .text("many"), .text(""), .flag(true)])
+  }
+
   @Test("both readers forward only the user's bearer and decode flag and limit values")
   func readersForwardTheUsersBearer() async throws {
     let seen = NIOLockedValueBox<[String]>([])

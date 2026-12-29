@@ -19,13 +19,22 @@ struct CallerEntitlement: Decodable, Equatable {
 enum EntitlementValue: Decodable, Equatable {
   case flag(Bool)
   case limit(Int)
+  /// Any other value (a fractional number, a string, null): shown as text so one odd key does
+  /// not fail the whole list.
+  case text(String)
 
   init(from decoder: Decoder) throws {
     let container = try decoder.singleValueContainer()
     if let flag = try? container.decode(Bool.self) {
       self = .flag(flag)
+    } else if let number = try? container.decode(Int.self) {
+      self = .limit(number)
+    } else if let number = try? container.decode(Double.self) {
+      self = .text(String(number))
+    } else if let text = try? container.decode(String.self) {
+      self = .text(text)
     } else {
-      self = .limit(try container.decode(Int.self))
+      self = .text("")
     }
   }
 }
